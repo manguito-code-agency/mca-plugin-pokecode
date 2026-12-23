@@ -1,0 +1,8 @@
+{
+  "terminal": "term-1",
+  "at": 1800000002000,
+  "agent": "helper-1",
+  "kind": "start",
+  "text": "On it: Plan the example",
+  "harness": "claude"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "helper-1",
+  "type": "planner",
+  "session": "session-1",
+  "terminal": "term-1",
+  "cwd": "/work/demo",
+  "description": "Stopped example",
+  "model": "inherit",
+  "effort": "inherit",
+  "output": "",
+  "stopped": true,
+  "ended": 1800000009000,
+  "harness": "claude"
+}

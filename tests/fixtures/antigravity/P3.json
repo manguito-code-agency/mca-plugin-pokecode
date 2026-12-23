@@ -1,0 +1,210 @@
+{
+  "_agyVersion": "1.6.2",
+  "prompt": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+  "model": "demo-model-low",
+  "events": [
+    {
+      "order": 1,
+      "conversation": "lead",
+      "variant": "SessionStart",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "hookEventName": "SessionStart",
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 2,
+      "conversation": "lead",
+      "variant": "PreInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 1,
+        "invocationNum": 0,
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 3,
+      "conversation": "lead",
+      "variant": "run_command.PreToolUse.allowed",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": "allow",
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "hookEventName": "PreToolUse",
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "CommandLine": "node -e 'process.exit(3)'",
+            "WaitMsBeforeAsync": 5000,
+            "toolSummary": "Run node exit command"
+          },
+          "id": "call_00000000000000000003",
+          "name": "run_command"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 4,
+      "conversation": "lead",
+      "variant": "run_command.PostToolUse.exit-3",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "error": "",
+        "hookEventName": "PostToolUse",
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "result": "Command exited with code 3.\n\nThere were sandbox errors that may or may not be related to the failure. If you think the failure is because of running in the sandbox, you can run the command again with `BypassSandbox` set to true to request explicit user permission.\n\nNo output from the command.",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "CommandLine": "node -e 'process.exit(3)'",
+            "WaitMsBeforeAsync": 5000,
+            "toolSummary": "Run node exit command"
+          },
+          "id": "call_00000000000000000003",
+          "name": "run_command"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 5,
+      "conversation": "lead",
+      "variant": "PostInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 1,
+        "invocationNum": 0,
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 6,
+      "conversation": "lead",
+      "variant": "PreInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 3,
+        "invocationNum": 1,
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 7,
+      "conversation": "lead",
+      "variant": "PostInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 3,
+        "invocationNum": 1,
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 8,
+      "conversation": "lead",
+      "variant": "Stop.idle",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+        "continuationActive": false,
+        "conversationId": "00000000-0000-4000-8000-000000000003",
+        "cwd": "/work/demo",
+        "error": "",
+        "executionNum": 0,
+        "fullyIdle": true,
+        "hookEventName": "Stop",
+        "lastUserInput": "Run exactly this command once, do not retry: `node -e 'process.exit(3)'`. Then answer done.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000003",
+        "terminationReason": "NO_TOOL_CALL",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "session": "session-1",
+  "terminal": "term-1",
+  "cwd": "/work/demo",
+  "updated": 1800000005000,
+  "topics": [
+    {
+      "topic": "demo",
+      "checklist": "/work/demo/.claude/human-plan/demo/CHECKLIST.md",
+      "plan": "/work/demo/.claude/plans/demo.md",
+      "at": 1800000000000
+    }
+  ],
+  "approved": {
+    "at": 1800000003000,
+    "via": "chat",
+    "plan": "/work/demo/.claude/plans/demo.md"
+  },
+  "tasks": [
+    {
+      "id": "7",
+      "subject": "Write the example",
+      "status": "running",
+      "at": 1800000004000
+    }
+  ],
+  "next": "run the example",
+  "harness": "claude"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "harness": "antigravity",
+  "session": "00000000-0000-4000-8000-000000000001",
+  "pid": 4242,
+  "cwd": "/work/demo",
+  "transcript": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000001/.system_generated/logs/transcript.jsonl",
+  "at": 1800000000000
+}

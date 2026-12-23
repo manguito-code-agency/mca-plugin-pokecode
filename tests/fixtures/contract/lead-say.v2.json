@@ -1,0 +1,10 @@
+{
+  "terminal": "term-1",
+  "at": 1800000000500,
+  "transcript": "/work/demo/.sessions/session-1.jsonl",
+  "cwd": "/work/demo",
+  "kind": "launch",
+  "type": "planner",
+  "text": "Plan the example",
+  "harness": "claude"
+}

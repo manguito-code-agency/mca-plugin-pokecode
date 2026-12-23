@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "name": "pokecode",
+  "version": "0.1.0",
+  "description": "Feeds the PokeCode app. Hooks read prompts, replies and the process list, and keep short, partly redacted lines in ~/.local/state/pokecode. Needs PokeCode",
+  "license": "MIT",
+  "minKit": "0.3.1",
+  "harnesses": ["claude", "antigravity"],
+  "recommend": {
+    "path": "~/.config/herdr-app/mods/pokecode/"
+  },
+  "contributes": {
+    "rules": ["rules/progress-view.md"],
+    "hooks": [
+      {
+        "id": "pre-tool-use",
+        "harness": "claude",
+        "event": "PreToolUse",
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Grep|Glob|Bash|WebFetch|WebSearch|Agent|Task",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "post-tool-use",
+        "harness": "claude",
+        "event": "PostToolUse",
+        "matcher": "TaskStop|Edit|Write|MultiEdit|ExitPlanMode|TaskUpdate|TodoWrite|Bash|Agent|Task",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "post-tool-use-failure",
+        "harness": "claude",
+        "event": "PostToolUseFailure",
+        "matcher": "Bash",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "subagent-start",
+        "harness": "claude",
+        "event": "SubagentStart",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "subagent-stop",
+        "harness": "claude",
+        "event": "SubagentStop",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "session-start",
+        "harness": "claude",
+        "event": "SessionStart",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "session-end",
+        "harness": "claude",
+        "event": "SessionEnd",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "post-compact",
+        "harness": "claude",
+        "event": "PostCompact",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "stop",
+        "harness": "claude",
+        "event": "Stop",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "stop-failure",
+        "harness": "claude",
+        "event": "StopFailure",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "user-prompt-submit",
+        "harness": "claude",
+        "event": "UserPromptSubmit",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "task-created",
+        "harness": "claude",
+        "event": "TaskCreated",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "task-completed",
+        "harness": "claude",
+        "event": "TaskCompleted",
+        "script": "bin/hook.mjs"
+      },
+      {
+        "id": "agy-session-start",
+        "harness": "antigravity",
+        "event": "SessionStart",
+        "script": "bin/antigravity-hook.mjs"
+      },
+      {
+        "id": "agy-pre-invocation",
+        "harness": "antigravity",
+        "event": "PreInvocation",
+        "script": "bin/antigravity-hook.mjs"
+      },
+      {
+        "id": "agy-post-tool-use",
+        "harness": "antigravity",
+        "event": "PostToolUse",
+        "matcher": "*",
+        "script": "bin/antigravity-hook.mjs"
+      },
+      {
+        "id": "agy-stop",
+        "harness": "antigravity",
+        "event": "Stop",
+        "script": "bin/antigravity-hook.mjs"
+      }
+    ],
+    "commands": {
+      "setup": "bin/setup.mjs",
+      "test": "bin/check.mjs"
+    }
+  }
+}

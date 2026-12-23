@@ -1,0 +1,1006 @@
+{
+  "_agyVersion": "1.6.2",
+  "prompt": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+  "model": "demo-model-low",
+  "events": [
+    {
+      "order": 1,
+      "conversation": "lead",
+      "variant": "SessionStart",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "SessionStart",
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 2,
+      "conversation": "lead",
+      "variant": "PreInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 1,
+        "invocationNum": 0,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 3,
+      "conversation": "lead",
+      "variant": "invoke_subagent.PreToolUse.allowed",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": "allow",
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PreToolUse",
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "Prompt": "Read notes.txt in the workspace and report its first word.",
+            "Role": "Notes Probe",
+            "TypeName": "probe"
+          },
+          "id": "call_00000000000000000012",
+          "name": "invoke_subagent"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 4,
+      "conversation": "lead",
+      "variant": "invoke_subagent.PostToolUse.ok",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "error": "",
+        "hookEventName": "PostToolUse",
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "result": "Created the following subagent:\n{\n  \"conversationId\": \"00000000-0000-4000-8000-000000000011\",\n  \"logAbsoluteUri\": \"file://<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript.jsonl\",\n  \"workspaceUris\": [\n    \"file:///work/demo\"\n  ]\n}\nThe subagent will send you a message when it has completed its task or requires guidance. There is no need to poll for its response.",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "Prompt": "Read notes.txt in the workspace and report its first word.",
+            "Role": "Notes Probe",
+            "TypeName": "probe"
+          },
+          "id": "call_00000000000000000012",
+          "name": "invoke_subagent"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 5,
+      "conversation": "lead",
+      "variant": "invoke_subagent.PreToolUse.allowed",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": "allow",
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PreToolUse",
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 3,
+        "toolCall": {
+          "args": {
+            "Prompt": "Read more.txt in the workspace and report its first word.",
+            "Role": "More Probe",
+            "TypeName": "probe"
+          },
+          "id": "call_00000000000000000013",
+          "name": "invoke_subagent"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 6,
+      "conversation": "lead",
+      "variant": "invoke_subagent.PostToolUse.ok",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "error": "",
+        "hookEventName": "PostToolUse",
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "result": "Created the following subagent:\n{\n  \"conversationId\": \"00000000-0000-4000-8000-000000000012\",\n  \"logAbsoluteUri\": \"file://<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript.jsonl\",\n  \"workspaceUris\": [\n    \"file:///work/demo\"\n  ]\n}\nThe subagent will send you a message when it has completed its task or requires guidance. There is no need to poll for its response.",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 3,
+        "toolCall": {
+          "args": {
+            "Prompt": "Read more.txt in the workspace and report its first word.",
+            "Role": "More Probe",
+            "TypeName": "probe"
+          },
+          "id": "call_00000000000000000013",
+          "name": "invoke_subagent"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 7,
+      "conversation": "lead",
+      "variant": "PostInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 1,
+        "invocationNum": 0,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 8,
+      "conversation": "lead",
+      "variant": "PreInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 4,
+        "invocationNum": 1,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 9,
+      "conversation": "helper1",
+      "variant": "helper.SessionStart",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "SessionStart",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 10,
+      "conversation": "helper1",
+      "variant": "helper.PreInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 0,
+        "invocationNum": 0,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 11,
+      "conversation": "helper2",
+      "variant": "helper.SessionStart",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "SessionStart",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 12,
+      "conversation": "helper2",
+      "variant": "helper.PreInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 0,
+        "invocationNum": 0,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 13,
+      "conversation": "lead",
+      "variant": "PostInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 4,
+        "invocationNum": 1,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 14,
+      "conversation": "lead",
+      "variant": "Stop.background-running",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "continuationActive": false,
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "error": "",
+        "executionNum": 0,
+        "fullyIdle": false,
+        "hookEventName": "Stop",
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "terminationReason": "NO_TOOL_CALL",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 15,
+      "conversation": "helper2",
+      "variant": "helper.read_file.PreToolUse.allowed",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": "allow",
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PreToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "Path": "/work/demo/more.txt"
+          },
+          "id": "call_00000000000000000014",
+          "name": "read_file"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 16,
+      "conversation": "helper1",
+      "variant": "helper.read_file.PreToolUse.allowed",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": "allow",
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PreToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "Path": "/work/demo/notes.txt"
+          },
+          "id": "call_00000000000000000015",
+          "name": "read_file"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 17,
+      "conversation": "helper2",
+      "variant": "helper.read_file.PostToolUse.ok",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "error": "",
+        "hookEventName": "PostToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "result": "Showing lines 1-1 of 1\nlantern meadow quartz",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "Path": "/work/demo/more.txt"
+          },
+          "id": "call_00000000000000000014",
+          "name": "read_file"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 18,
+      "conversation": "helper1",
+      "variant": "helper.read_file.PostToolUse.ok",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "error": "",
+        "hookEventName": "PostToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "result": "Showing lines 1-1 of 1\napple banana cherry",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 2,
+        "toolCall": {
+          "args": {
+            "Path": "/work/demo/notes.txt"
+          },
+          "id": "call_00000000000000000015",
+          "name": "read_file"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 19,
+      "conversation": "helper2",
+      "variant": "helper.PostInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 0,
+        "invocationNum": 0,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 20,
+      "conversation": "helper1",
+      "variant": "helper.PostInvocation.first",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 0,
+        "invocationNum": 0,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 21,
+      "conversation": "helper2",
+      "variant": "helper.PreInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 3,
+        "invocationNum": 1,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 22,
+      "conversation": "helper1",
+      "variant": "helper.PreInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 3,
+        "invocationNum": 1,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 23,
+      "conversation": "helper2",
+      "variant": "helper.send_message.PreToolUse.allowed",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": "allow",
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PreToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 4,
+        "toolCall": {
+          "args": {
+            "Message": "The first word of more.txt is: lantern",
+            "Recipient": "00000000-0000-4000-8000-000000000010"
+          },
+          "id": "call_00000000000000000016",
+          "name": "send_message"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 24,
+      "conversation": "helper2",
+      "variant": "helper.send_message.PostToolUse.ok",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "error": "",
+        "hookEventName": "PostToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "result": "Message sent to \"00000000-0000-4000-8000-000000000010\".",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 4,
+        "toolCall": {
+          "args": {
+            "Message": "The first word of more.txt is: lantern",
+            "Recipient": "00000000-0000-4000-8000-000000000010"
+          },
+          "id": "call_00000000000000000016",
+          "name": "send_message"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 25,
+      "conversation": "helper2",
+      "variant": "helper.PostInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 3,
+        "invocationNum": 1,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 26,
+      "conversation": "helper2",
+      "variant": "helper.PreInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 5,
+        "invocationNum": 2,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 27,
+      "conversation": "lead",
+      "variant": "PreInvocation.wake",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 5,
+        "invocationNum": 0,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 28,
+      "conversation": "helper1",
+      "variant": "helper.send_message.PreToolUse.allowed",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": "allow",
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PreToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 4,
+        "toolCall": {
+          "args": {
+            "Message": "The first word in notes.txt is: apple",
+            "Recipient": "00000000-0000-4000-8000-000000000010"
+          },
+          "id": "call_00000000000000000017",
+          "name": "send_message"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 29,
+      "conversation": "helper1",
+      "variant": "helper.send_message.PostToolUse.ok",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "error": "",
+        "hookEventName": "PostToolUse",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "result": "Message sent to \"00000000-0000-4000-8000-000000000010\".",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "stepIdx": 4,
+        "toolCall": {
+          "args": {
+            "Message": "The first word in notes.txt is: apple",
+            "Recipient": "00000000-0000-4000-8000-000000000010"
+          },
+          "id": "call_00000000000000000017",
+          "name": "send_message"
+        },
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 30,
+      "conversation": "helper1",
+      "variant": "helper.PostInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 3,
+        "invocationNum": 1,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 31,
+      "conversation": "helper1",
+      "variant": "helper.PreInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 5,
+        "invocationNum": 2,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 32,
+      "conversation": "helper2",
+      "variant": "helper.PostInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 5,
+        "invocationNum": 2,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 33,
+      "conversation": "helper2",
+      "variant": "helper.Stop.idle",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012",
+        "continuationActive": false,
+        "conversationId": "00000000-0000-4000-8000-000000000012",
+        "cwd": "/work/demo",
+        "error": "",
+        "executionNum": 0,
+        "fullyIdle": true,
+        "hookEventName": "Stop",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "terminationReason": "NO_TOOL_CALL",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000012/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 34,
+      "conversation": "helper1",
+      "variant": "helper.PostInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 5,
+        "invocationNum": 2,
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 35,
+      "conversation": "lead",
+      "variant": "PostInvocation.wake",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 5,
+        "invocationNum": 0,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 36,
+      "conversation": "helper1",
+      "variant": "helper.Stop.idle",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011",
+        "continuationActive": false,
+        "conversationId": "00000000-0000-4000-8000-000000000011",
+        "cwd": "/work/demo",
+        "error": "",
+        "executionNum": 0,
+        "fullyIdle": true,
+        "hookEventName": "Stop",
+        "lastUserInput": "",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "terminationReason": "NO_TOOL_CALL",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000011/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 37,
+      "conversation": "lead",
+      "variant": "PreInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PreInvocation",
+        "initialNumSteps": 7,
+        "invocationNum": 1,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 38,
+      "conversation": "lead",
+      "variant": "PostInvocation.followup",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "hookEventName": "PostInvocation",
+        "initialNumSteps": 7,
+        "invocationNum": 1,
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    },
+    {
+      "order": 39,
+      "conversation": "lead",
+      "variant": "Stop.idle",
+      "atMs": 0,
+      "gapMs": 0,
+      "hookUptimeMs": 0,
+      "delayMs": 0,
+      "decision": null,
+      "payload": {
+        "artifactDirectoryPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010",
+        "continuationActive": false,
+        "conversationId": "00000000-0000-4000-8000-000000000010",
+        "cwd": "/work/demo",
+        "error": "",
+        "executionNum": 0,
+        "fullyIdle": true,
+        "hookEventName": "Stop",
+        "lastUserInput": "Start two probe agents at once: one reads notes.txt, the other more.txt. Report both words.",
+        "modelName": "demo-model-low",
+        "rootConversationId": "00000000-0000-4000-8000-000000000010",
+        "terminationReason": "NO_TOOL_CALL",
+        "transcriptPath": "<HOME>/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000010/.system_generated/logs/transcript_full.jsonl",
+        "workspacePaths": ["/work/demo"]
+      }
+    }
+  ]
+}
