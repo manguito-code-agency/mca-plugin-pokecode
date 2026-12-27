@@ -111,6 +111,8 @@ const HOSTILE = [
   wrap("", "-----BEGIN PRIVATE KEY----- a ", ""),
   wrap("approved ", "not", ""),
   wrap("approved", " ", "x"),
+  wrap("", "`a` ", ""),
+  wrap("", "`a b:` ", ""),
   "x ".repeat(2_000_000),
 ];
 

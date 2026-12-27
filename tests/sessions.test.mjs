@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, symlinkSync, mkdirSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  symlinkSync,
+  mkdirSync,
+  readFileSync,
+  rmdirSync,
+} from "node:fs";
 import { join } from "node:path";
 import { SESSION, listing, plant, scratch } from "./helpers/scratch.mjs";
 
@@ -193,4 +199,22 @@ for (const [name, between] of STOPPED_WHEN)
     });
     box.begin("a1");
     assert.equal(existsSync(box.file("a1", "stop")), false);
+  });
+
+for (const [name, between] of STOPPED_WHEN)
+  test(`a stop mark that fails to write once is written on the next stop, ${name}`, () => {
+    const box = scratch();
+    box.begin("a1");
+    between(box);
+    const stop = () => box.post("TaskStop", { task_id: "a1" });
+    const failures = () =>
+      box.cues().filter((cue) => cue.event === "agentFail").length;
+    mkdirSync(box.file("a1", "stop"));
+    stop();
+    assert.equal(failures(), 0);
+    rmdirSync(box.file("a1", "stop"));
+    stop();
+    assert.equal(box.done().stopped, true);
+    assert.equal(existsSync(box.file("a1", "stop")), true);
+    assert.equal(failures(), 1);
   });

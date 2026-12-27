@@ -123,7 +123,7 @@ The hiding rules are the ones PokeCode's own hook uses (`lib/redact.mjs`, `lib/s
 
 This is a best effort, not a guarantee. **Kept**, for example:
 
-- a password that is a plain word in a sentence, anything after `key` in a sentence, `Login: user / password`, ``log in with `user` / `password` ``, and every word after the first of an unquoted passphrase;
+- a password that is a plain word or under 6 characters in a sentence, anything after `key` in a sentence, `Login: user / password`, ``log in with `user` / `password` ``, and every word after the first of an unquoted passphrase;
 - after `:`, a short plain word or number following `key`, `token`, `pass` or `auth` ("token: expired", "Pass: 12");
 - the value of `-p value` on any other program (too common for ports and paths);
 - PIN and one-time codes, card numbers, and names in other languages, unless they contain one of the words above;

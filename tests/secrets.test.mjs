@@ -99,6 +99,20 @@ for (const [output, value, expected] of SPANS)
     assert.equal(PROGRESS_OUTPUTS[output](scratch(), value), expected);
   });
 
+const LEAD_INS = [
+  ["narration", `Export \`DB_PASSWORD=\` ${SECRET} now`],
+  ["narration", `Set \`password is\` ${SECRET} now`],
+  ["shell description", `Export \`DB_PASSWORD=\` ${SECRET} now`],
+  ["shell description", `Set \`password is\` ${SECRET} now`],
+];
+
+for (const [output, value] of LEAD_INS)
+  test(`${output} hides ${value}`, () => {
+    const line = PROGRESS_OUTPUTS[output](scratch(), value);
+    assert.match(line, /\[redacted\]/);
+    assert.doesNotMatch(line, LEAK);
+  });
+
 const CUTS = [
   ["the line limit", `echo ${"a".repeat(4990)} ${SECRET}`],
   ["the command limit", `${"true\n".repeat(3999)} ${SECRET}`],
