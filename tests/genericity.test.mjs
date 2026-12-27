@@ -29,13 +29,24 @@ const files = filesUnder(root).map((path) =>
   relative(root, path).replaceAll("\\", "/"),
 );
 
+const MADE_UP = {
+  "tests/antigravity-secrets.test.mjs": /^private key header$/,
+  "tests/hostile.test.mjs": /^private key header$/,
+  "tests/helpers/secret-forms.mjs": /^private key header$/,
+  "tests/readable.test.mjs": /^(?:private key header|email: a@b\.test)$/,
+};
+
+const unexpected = (file, hit) => !MADE_UP[file]?.test(hit);
+
 test("no personal, employer or secret data in repo files", () => {
   const offenders = files
     .filter((file) => !selfFiles.includes(file))
     .flatMap((file) => {
       const buffer = readFileSync(join(root, file));
       const text = buffer.includes(0) ? "" : buffer.toString("utf8");
-      return findMatches(text).map((hit) => `${file}: ${hit}`);
+      return findMatches(text)
+        .filter((hit) => unexpected(file, hit))
+        .map((hit) => `${file}: ${hit}`);
     });
   assert.deepEqual(offenders, []);
 });

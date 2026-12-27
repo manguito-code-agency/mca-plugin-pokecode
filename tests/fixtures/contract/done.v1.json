@@ -1,0 +1,12 @@
+{
+  "id": "helper-1",
+  "type": "planner",
+  "session": "session-1",
+  "terminal": "term-1",
+  "cwd": "/work/demo",
+  "description": "Planned the example",
+  "output": "The plan is ready",
+  "model": "example-model-done",
+  "effort": "medium",
+  "ended": 1800000009000
+}

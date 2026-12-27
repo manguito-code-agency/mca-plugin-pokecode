@@ -88,13 +88,13 @@ Reads:
 
 Writes, only under `~/.local/state/pokecode/` (folders 0700, files 0600):
 
-| Folder       | Holds                                                                                                | Kept   |
-| ------------ | ---------------------------------------------------------------------------------------------------- | ------ |
-| `agents/`    | helper start, end and name records, the latest line of each and of the lead, and the marks and locks | 12 h   |
-| `pending/`   | a launched helper's description until it starts                                                      | 60 s   |
-| `progress/`  | one file per chat: plan and checklist paths, approval, tasks, early task statuses, `Next:`           | 7 days |
-| `cues/`      | sound event names                                                                                    | 60 s   |
-| `terminals/` | Antigravity only: the conversation, `agy` process number, folder and transcript path of a terminal   | 12 h   |
+| Folder       | Holds                                                                                                      | Kept   |
+| ------------ | ---------------------------------------------------------------------------------------------------------- | ------ |
+| `agents/`    | helper start, end, name and stop records, the latest line of each and of the lead, and the marks and locks | 12 h   |
+| `pending/`   | a launched helper's description until it starts                                                            | 60 s   |
+| `progress/`  | one file per chat: plan and checklist paths, approval, tasks, early task statuses, `Next:`                 | 7 days |
+| `cues/`      | sound event names                                                                                          | 60 s   |
+| `terminals/` | Antigravity only: the conversation, `agy` process number, folder and transcript path of a terminal         | 12 h   |
 
 The records follow PokeCode's state contract and carry `harness: "claude"` or `harness: "antigravity"`. Writers take a short lock file (`.<session>.lock`), the same one PokeCode's own hook takes, so events that run side by side do not overwrite each other. In Claude Code the plugin writes nothing in `terminals/`; it removes a record another program left for the terminal you are using.
 
@@ -107,29 +107,35 @@ Ages are applied when a later event writes to the same folder. A session's `agen
 - The name, not the folder, of the file a helper last read or edited.
 - Full paths of the working folder, the transcript, and bound plan and checklist files.
 
-Before text is written, these become `[redacted]`:
+The hiding rules are the ones PokeCode's own hook uses (`lib/redact.mjs`, `lib/secret-rules.mjs`, `lib/secret-names.mjs`). Before text is written, these become `[redacted]`:
 
-- the value after a name containing `key`, `token`, `secret`, `pass`, `pwd`, `auth`, `cred`, `bearer`, `cookie`, `clave` or `contraseña`, or the name `pw`, with `=`, `:`, `:=` or `=>`, also in Markdown bold or backticks, in JSON (escaped too) and as `name: string = "value"`. A value in quotes, typographic quotes, backticks or a code block is hidden whole, also when it holds spaces or a quote mark. `passed`, `passes`, `passing` and `author` count as names only with `=`;
+- the value after a secret name (`password`, `secret`, `token`, `credential`, `bearer`, `cookie`, `pwd`, or `key`, `pass`, `auth`, `cred`, `clave`, `pw` as a word of a name such as `api_key` or `dbPass`) with `:`, `=`, `:=` or `=>`, also in Markdown bold or backticks, in JSON (escaped too) and as `name: string = "value"`. A value in quotes, typographic quotes, backticks or a code block is hidden whole;
 - for names containing `authorization`, `cookie`, `credential` or `creds`, the whole rest of the line;
-- after `/`, the second half of a pair such as `user / password: a / b`;
-- a quoted or backticked value after `password`, `passphrase`, `passcode`, `contraseña` or `clave`, also with `is`, `to`, `es` or `a` between;
+- after `/`, the second half of a pair such as `credentials: a / b`;
+- a value on the line below `password:`, `token:`, `secret:` and the like, and a YAML block under a secret name;
+- a password said in a sentence ("the password is ..."), when it is quoted or does not look like a plain word, also with a few words between (`Password for admin:`);
+- `{"name": "DB_PASSWORD", "value": ...}` pairs, in either order;
 - in a table row, the cell after a one-word cell that is such a name;
 - upper-case assignments such as `FOO=value`;
-- what follows `Bearer`, any `--name` flag containing one of those English words (`Bearer` and the flag also in bold or backticks), and `-u user:password` or `--user user:password`;
-- the user and password in an address such as `scheme://user:password@host`, and `?sig=` or `?signature=` values;
-- `sk-` keys, AWS key ids, 40-character base64 keys, base32 codes of 16 characters or more, and any run of 24 or more letters, digits, `-` and `_` that has both letters and digits (long file or branch names too; model names starting `claude-` or `gemini-` are left).
+- what follows `Bearer`, secret-named `--flags`, `-u user:password`, and the password option of `sshpass`, `mysql` and `docker login`;
+- the sign-in part of an address such as `scheme://user:password@host`, and `?sig=` or `?signature=` values;
+- private key blocks, known key prefixes (`sk-`, Slack, GitHub, npm, Hugging Face, GitLab, Stripe, Google), AWS key ids, 40-character base64 keys, base32 codes of 16 characters or more, and long runs of 24 or more letters and digits that look like a token.
 
 This is a best effort, not a guarantee. **Kept**, for example:
 
-- a secret written in ordinary words without quotes or backticks ("the password is ..."), one after `key`, `token` or `auth` in a sentence, `Login: user / password`, ``log in with `user` / `password` ``, a secret on the line after its name, or a passphrase of several words without quotes (only the first is hidden);
-- the value of `-p value` (too common for ports and paths);
+- a password that is a plain word in a sentence, anything after `key` in a sentence, `Login: user / password`, ``log in with `user` / `password` ``, and every word after the first of an unquoted passphrase;
+- after `:`, a short plain word or number following `key`, `token`, `pass` or `auth` ("token: expired", "Pass: 12");
+- the value of `-p value` on any other program (too common for ports and paths);
 - PIN and one-time codes, card numbers, and names in other languages, unless they contain one of the words above;
-- a label with other words between the name and the colon, such as `Password (dev): value`, a second value after the same label, and a name followed by a dash, an arrow or a tag;
-- a table whose column header, not the cell beside the value, names the secret; a type other than `string` between name and value;
-- private key text, a 44-character base64 key, a hex value or token under the sizes above, one made only of letters, and one split by spaces or other signs;
-- a chat webhook address whose last part has no digit, an address password containing `/`, and `user:password@host` without a scheme.
+- a name followed by a dash or an arrow, and a table whose column header, not the cell beside the value, names the secret;
+- a hex value or token under the sizes above, or one split by spaces or other signs;
+- a chat webhook address whose last part is short or plain, and `user:password@host` without a scheme.
 
 Paths are not redacted. Your prompts are never stored.
+
+### Approval in chat
+
+A typed reply approves the bound plan when it starts with `approved`, `aprobado`, `apruebo` or `go ahead` (an `ok` may come first), or is just `go`, and its first sentence has no question mark and no word such as `not`, `but`, `wait` or `pero`. Pasted text never approves.
 
 ## Limits
 
@@ -137,6 +143,7 @@ Paths are not redacted. Your prompts are never stored.
 - Events that write the same file take turns, and a busy lock can delay an event by about a second.
 - Each hook event starts one Node process. It never blocks or approves a tool call. Its own 3.5-second limit covers reading the payload only; for the work after that, the kit's 4-second limit applies.
 - Payloads over 16 MB are ignored.
+- On Antigravity a text over 20,000 characters is cut to its start and its end, after hiding, so the last lines still count.
 - A reply's short line is made from its first 20,000 characters; the `Next:` line is searched in its last 20,000. Lines are cut at 2,000 characters, and a longer run without a space is dropped.
 - Set `POKECODE_SKIP=1` to switch the plugin off.
 - A helper that starts after its session ended counts as a resumed session and is recorded.

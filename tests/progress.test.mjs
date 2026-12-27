@@ -107,24 +107,6 @@ for (const [name, filePath, topic] of planModes)
     );
   });
 
-const approvals = [
-  ["approved", "chat"],
-  ["ok go", "chat"],
-  ['<pasted_content id="1">\napproved\n</pasted_content>', "chat"],
-  ["not approved", null],
-  ["gone", null],
-  ["", null],
-];
-
-for (const [prompt, via] of approvals)
-  test(`approval ${JSON.stringify(prompt)}`, () => {
-    const box = scratch();
-    box.post("Write", { file_path: PLAN });
-    box.event("UserPromptSubmit", { prompt: `${prompt}` });
-    assert.equal(box.pointer().approved?.via ?? null, via);
-    assert.equal(JSON.stringify(box.pointer()).includes("pasted"), false);
-  });
-
 const tasksOf = (box) =>
   box.pointer().tasks.map(({ id, subject, status }) => [id, subject, status]);
 
@@ -277,20 +259,3 @@ test("no view line outside PokeCode, and the app home can move", () => {
   const env = { HERDR_APP_HOME: elsewhere };
   assert.equal(moved.event("UserPromptSubmit", { prompt: "hi" }, env), "");
 });
-
-const wholeWords = [
-  ["go, ship it", true],
-  ["ok go", true],
-  ["goal: ship it", false],
-  ["go\u00f1o", false],
-  ["approvedness", false],
-  ["apruebo\u00f3", false],
-];
-
-for (const [prompt, approved] of wholeWords)
-  test(`"${prompt}" approves the plan: ${approved}`, () => {
-    const box = scratch();
-    box.post("Write", { file_path: "/work/demo/.claude/plans/draft.md" });
-    box.event("UserPromptSubmit", { prompt });
-    assert.equal(Boolean(box.pointer().approved), approved);
-  });

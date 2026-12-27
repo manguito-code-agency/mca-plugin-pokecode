@@ -1,0 +1,18 @@
+{
+  "id": "helper-1",
+  "type": "planner",
+  "session": "session-1",
+  "terminal": "term-1",
+  "cwd": "/work/demo",
+  "model": "example-model",
+  "effort": "high",
+  "transcript": "/work/demo/.sessions/session-1/subagents/agent-helper-1.jsonl",
+  "description": "Plan the example",
+  "started": 1800000000000,
+  "beat": 1800000001000,
+  "touch": {
+    "op": "read",
+    "file": "example.js",
+    "at": 1800000001000
+  }
+}

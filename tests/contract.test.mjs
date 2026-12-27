@@ -103,7 +103,10 @@ before(() => {
   step(
     "PostToolUse",
     { tool_name: "TaskStop", tool_input: { task_id: "a2" } },
-    { "done-stopped": ["agents", "a2.done.json"] },
+    {
+      "done-stopped": ["agents", "a2.done.json"],
+      stop: ["agents", "a2.stop.json"],
+    },
   );
   step("PostToolUse", wrote("plans/demo.md"));
   step("PostToolUse", wrote("human-plan/demo/CHECKLIST.md"));
@@ -120,6 +123,7 @@ const KINDS = [
   "start",
   "done",
   "done-stopped",
+  "stop",
   "say",
   "lead-say",
   "named",
@@ -128,6 +132,16 @@ const KINDS = [
   "cue",
   "progress",
 ];
+
+for (const kind of KINDS)
+  test(`the ${kind} v1 example is the v2 one without harness`, () => {
+    const { harness, ...plain } = example(kind);
+    assert.equal(harness, "claude");
+    assert.deepEqual(
+      json(join(root, "tests", "fixtures", "contract", `${kind}.v1.json`)),
+      plain,
+    );
+  });
 
 for (const kind of KINDS)
   test(`the ${kind} record has the shape of the contract example`, () => {

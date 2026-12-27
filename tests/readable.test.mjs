@@ -1,0 +1,96 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { scratch } from "./helpers/scratch.mjs";
+
+const KEPT = [
+  [
+    "Password:\n- reset the link\n- add a test",
+    "Password: reset the link add a test",
+  ],
+  ["Password:\n1. open the page", "Password: open the page"],
+  ["Password:\nreset works again", "Password: reset works again"],
+  ["Password:\n## Step 2", "Password: Step 2"],
+  [
+    "see fix/xoxo-login-2 and docs/xapp.md",
+    "see fix/xoxo-login-2 and docs/xapp.md",
+  ],
+  ["the token is `main`", "the token is main"],
+  [
+    'La contraseña: "a b"… y luego seguimos',
+    "La contraseña: [redacted]… y luego seguimos",
+  ],
+  ['password: "a b"» then', "password: [redacted]» then"],
+  ['password: "a b"— then', "password: [redacted]— then"],
+  ['password: "a b"– then', "password: [redacted]– then"],
+  ['password: "a b"/next then', "password: [redacted]/next then"],
+  ['{"token":"", "page":"2"}', '{"token":[redacted], "page":"2"}'],
+  ['password: "a b". Then go', "password: [redacted]. Then go"],
+  ["password: 'a b', user bob", "password: [redacted], user bob"],
+  ["use `password:` then run", "use password: [redacted] run"],
+  ["`token=abc` then `pnpm test`", "token=[redacted] then pnpm test"],
+  ["**Status:** all good", "Status: all good"],
+  ["Next: run the tests", "Next: run the tests"],
+  ["see src/auth/token.ts:42 now", "see src/auth/token.ts:42 now"],
+  ["the token expires soon", "the token expires soon"],
+  ["a password reset was added", "a password reset was added"],
+  ["run git push -u origin main", "run git push -u origin main"],
+  ["run it -p 8080", "run it -p 8080"],
+  ["run --verbose --dry-run", "run --verbose --dry-run"],
+  ["| 1 | Auth review | done |", "1 Auth review done"],
+  ["| # | Step | Status |", "# Step Status"],
+  ["the task-manager and risk-model", "the task-manager and risk-model"],
+  ["model claude-sonnet-4-5-20250929", "model claude-sonnet-4-5-20250929"],
+  ["2 passed, 0 failed", "2 passed, 0 failed"],
+  ["tests passed: 181", "tests passed: 181"],
+  ["Author: the team", "Author: the team"],
+  ["see [the guide](docs/a.md) and [b](c.md)", "see the guide and b"],
+  [
+    "branch fix/abc-1290-photo-upload-2 done",
+    "branch fix/abc-1290-photo-upload-2 done",
+  ],
+  ...[
+    "keyboard: fixed",
+    "Keyboard: us, monkey: banana, compass: north",
+    "Next: check the token: it expired",
+    "Pass: 12, fail: 0",
+    "pass: 12/12",
+    "token: expired.",
+    "Key: value",
+    "Auth: done",
+    "authorship: unclear",
+    "the password is required",
+    "the password doesn't match",
+    "add a password re-entry field",
+    "la contraseña es incorrecta",
+    "the token is refreshed",
+    "branch feat/abc-1290-password-reset-screen-and-token-refresh-flow pushed",
+    "see mods/pokecode/features/progress/controllers/keyboard-shortcuts.test.mjs",
+    "see hook/tests/core/secrets-and-password-rules.test.mjs",
+    "set npm_config_registry and npm_lifecycle_event",
+    "open http://localhost:3000?email=a@b.test",
+    "run mysql -h db -P 3306 -p shop",
+    "run docker login --password-stdin",
+    "open http://localhost:3000/a@b now",
+    "open http://[::1]:3000/a@b now",
+    "Tokens: 12,345 used",
+    "tokens: 12.5k in",
+    "Pass: 2,114 tests",
+    "key: src/app/main.js",
+    "Authorization: the admin routes are blocked",
+    "the token for CI: expired.",
+    "the password for admin is required",
+    "It starts with -----BEGIN PRIVATE KEY----- and then base64. Done",
+    "the -----BEGIN RSA PRIVATE KEY----- header is required",
+  ].map((line) => [line, line]),
+  ["| pass | 12 |", "pass 12"],
+  ["| keyboard | fixed |", "keyboard fixed"],
+  ["name: build\nvalue: green", "name: build value: green"],
+  ["a\u202Eb\u0007c \u{1F469}\u200D\u{1F4BB}", "abc \u{1F469}\u200D\u{1F4BB}"],
+];
+
+for (const [value, expected] of KEPT)
+  test(`normal text is kept: ${value}`, () => {
+    const box = scratch();
+    box.stop(value);
+    assert.equal(box.say().text, expected);
+  });

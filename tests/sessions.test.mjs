@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, symlinkSync, mkdirSync } from "node:fs";
+import { existsSync, symlinkSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SESSION, listing, plant, scratch } from "./helpers/scratch.mjs";
 
@@ -175,3 +175,22 @@ test("a linked terminals folder is left alone", () => {
   box.stop("hi");
   assert.ok(existsSync(target));
 });
+
+const STOPPED_WHEN = [
+  ["while it runs", () => {}],
+  ["after it reported", (box) => box.finish("a1")],
+];
+
+for (const [name, between] of STOPPED_WHEN)
+  test(`a helper stopped ${name} is marked until it starts again`, () => {
+    const box = scratch();
+    box.begin("a1");
+    between(box);
+    assert.equal(existsSync(box.file("a1", "stop")), false);
+    box.post("TaskStop", { task_id: "a1" });
+    assert.deepEqual(JSON.parse(readFileSync(box.file("a1", "stop"))), {
+      harness: "claude",
+    });
+    box.begin("a1");
+    assert.equal(existsSync(box.file("a1", "stop")), false);
+  });

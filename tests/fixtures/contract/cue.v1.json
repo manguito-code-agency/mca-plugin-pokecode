@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "event": "agentStart",
+  "session": "session-1",
+  "agent": "helper-1",
+  "at": 1800000000000
+}
