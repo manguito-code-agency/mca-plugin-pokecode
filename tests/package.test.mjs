@@ -35,7 +35,12 @@ const says = [
   ["README.md", /a busy lock can delay an event by about a second/, true],
   ["README.md", /Login: user \/ password/, true],
   ["README.md", /log in with `user` \/ `password`/, true],
-  ["README.md", /not yet available to everyone/, true],
+  ["README.md", /not yet available to everyone/, false],
+  [
+    "README.md",
+    new RegExp("github.com/ManguitoDeveloper/pokecode-herdr"),
+    true,
+  ],
   ["README.md", /`\.ended`/, true],
   ["README.md", /3\.5-second limit covers reading the payload only/, true],
   ["README.md", /gives up after/, false],

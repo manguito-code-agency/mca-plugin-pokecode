@@ -2,7 +2,7 @@
 
 A plugin for [manguito-code-agency](https://github.com/manguito-code-agency/manguito-code-agency) that lets the PokeCode app follow your Claude Code and Antigravity sessions.
 
-**It needs PokeCode, a workspace app for macOS that is not yet available to everyone.** Without the app the plugin does nothing: it writes no file and creates no folder.
+**It needs [PokeCode](https://github.com/ManguitoDeveloper/pokecode-herdr), a workspace app for macOS.** Without the app the plugin does nothing: it writes no file and creates no folder.
 
 ## What it does
 
@@ -27,7 +27,7 @@ What you do not get on Antigravity:
 
 ## Requirements
 
-- macOS with PokeCode installed (`~/.config/herdr-app/mods/pokecode`, or under `HERDR_APP_HOME`).
+- macOS with PokeCode installed, following its [install guide](https://github.com/ManguitoDeveloper/pokecode-herdr/blob/main/INSTALL.md) (`~/.config/herdr-app/mods/pokecode`, or under `HERDR_APP_HOME`).
 - Node 22 or newer.
 - manguito-code-agency 0.3.1 or newer.
 
