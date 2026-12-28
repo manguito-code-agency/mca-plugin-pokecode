@@ -1,3 +1,8 @@
+<picture>
+  <source media="(max-width: 767px)" srcset="docs/banner-phone.webp">
+  <img src="docs/banner.webp" width="100%" alt="mca-plugin-pokecode. Lets PokeCode follow your Claude Code and Antigravity sessions.">
+</picture>
+
 # mca-plugin-pokecode
 
 A plugin for [manguito-code-agency](https://github.com/manguito-code-agency/manguito-code-agency) that lets the PokeCode app follow your Claude Code and Antigravity sessions.
