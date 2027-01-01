@@ -54,6 +54,11 @@ before(() => {
     tool_name: "Write",
     tool_input: { file_path: `/work/demo/.claude/${file}` },
   });
+  step(
+    "SessionStart",
+    { source: "compact" },
+    { "progress-start": ["progress", "s1.json"] },
+  );
   const log = box.transcript([
     {
       type: "api-request",
@@ -131,6 +136,7 @@ const KINDS = [
   "pending",
   "cue",
   "progress",
+  "progress-start",
 ];
 
 for (const kind of KINDS)

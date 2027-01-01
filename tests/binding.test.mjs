@@ -92,6 +92,43 @@ test("a kit checklist the lead reads is bound", () => {
   assert.equal(box.pointer().topics[0].checklist, checklistOf(KIT));
 });
 
+test("approval goes to the first topic that has a plan", () => {
+  const box = written([planOf(KIT), `${KIT}/human-plan/beta/CHECKLIST.md`]);
+  box.event("UserPromptSubmit", { prompt: "go" });
+  assert.equal(box.pointer().approved?.plan, planOf(KIT));
+});
+
+const checklistBeta = `${KIT}/human-plan/beta/CHECKLIST.md`;
+const planBeta = `${KIT}/plans/beta.md`;
+const WHICH_PLAN = [
+  ["marks no read plan beside a written topic", [checklistBeta], undefined],
+  ["takes a written plan over a read one", [planBeta], planBeta],
+  ["takes a read plan when nothing was written", [], planOf(KIT)],
+];
+
+for (const [name, writes, expected] of WHICH_PLAN)
+  test(`approval ${name}`, () => {
+    const box = written(writes);
+    box.event("PreToolUse", {
+      tool_name: "Read",
+      tool_input: { file_path: planOf(KIT) },
+    });
+    box.event("UserPromptSubmit", { prompt: "go ahead" });
+    assert.equal(box.pointer().approved?.plan, expected);
+  });
+
+test("a read past the topic limit leaves the record alone", () => {
+  const names = ["a", "b", "c", "d", "e"];
+  const box = written(names.map((name) => `${KIT}/plans/${name}.md`));
+  const before = box.pointer();
+  box.clock.offset = 5000;
+  box.event("PreToolUse", {
+    tool_name: "Read",
+    tool_input: { file_path: planOf(KIT) },
+  });
+  assert.deepEqual(box.pointer(), before);
+});
+
 const REPLIES = [
   ["go", true],
   ["Ok, approved.", true],
@@ -124,6 +161,28 @@ const REPLIES = [
   ],
   ["see <pasted_content>approved", false],
   ["<pasted_content>approved</pasted_content>", false],
+  ["<pasted_content>a </pasted_content> approved </pasted_content>", false],
+  [
+    "<pasted_content>a </pasted_content> approved </pasted_content> what is this?",
+    false,
+  ],
+  [
+    `<pasted_content></pasted_content> approved. ${"x ".repeat(10_000)}</pasted_content>`,
+    false,
+  ],
+  [
+    "approved <pasted_content>a</pasted_content> but wait <pasted_content>b</pasted_content>",
+    false,
+  ],
+  [
+    "<pasted_content>a</pasted_content> approved <pasted_content>b</pasted_content>",
+    false,
+  ],
+  [
+    "approved <pasted_content>a</pasted_content> <pasted_content>b</pasted_content>",
+    true,
+  ],
+  ["<pasted_content>a</pasted_content> approved", true],
   ...[
     "wait",
     "never",

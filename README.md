@@ -12,9 +12,9 @@ A plugin for [manguito-code-agency](https://github.com/manguito-code-agency/mang
 ## What it does
 
 - Feeds the app's helpers: which subagents started, what each is doing in plain words, and how each finished.
-- Feeds the Progress view: the plan and checklist the chat is working on, the approval, the task list and the last `Next:` line.
+- Feeds the Progress view: every chat gets its own record from its start, with the plans and checklists it works on, the approval, the task list, the last `Next:` line and when the chat last reported.
 - Sends sound cue events (session start and end, commit, checks passed or failed, helper done).
-- Tells the chat whether the Progress view is open, and adds a short rule (under 600 bytes) so progress replies are short while it is.
+- Tells the chat whether the Progress view is open, and adds a short rule (under 600 bytes): the topic's checklist is kept current whether the view is open or not, and progress replies are short while it is open.
 
 Its hooks read your prompts and the chat's replies. Prompts are not stored; short, partly redacted lines of the replies and of task and helper text are kept in `~/.local/state/pokecode/`, in your home folder and outside the workspace (see below). The install screen has no list for writes in the home folder.
 
@@ -93,17 +93,37 @@ Reads:
 
 Writes, only under `~/.local/state/pokecode/` (folders 0700, files 0600):
 
-| Folder       | Holds                                                                                                      | Kept   |
-| ------------ | ---------------------------------------------------------------------------------------------------------- | ------ |
-| `agents/`    | helper start, end, name and stop records, the latest line of each and of the lead, and the marks and locks | 12 h   |
-| `pending/`   | a launched helper's description until it starts                                                            | 60 s   |
-| `progress/`  | one file per chat: plan and checklist paths, approval, tasks, early task statuses, `Next:`                 | 7 days |
-| `cues/`      | sound event names                                                                                          | 60 s   |
-| `terminals/` | Antigravity only: the conversation, `agy` process number, folder and transcript path of a terminal         | 12 h   |
+| Folder       | Holds                                                                                                                                                                                                                             | Kept   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `agents/`    | helper start, end, name and stop records, the latest line of each and of the lead, and the marks and locks                                                                                                                        | 12 h   |
+| `pending/`   | a launched helper's description until it starts                                                                                                                                                                                   | 60 s   |
+| `progress/`  | one file per chat, from its first event: session id, harness, terminal id, working folder, times, up to 5 topics (plan and checklist paths, `by`), the approval mark, task ids, statuses and subjects, `early` (private), `Next:` | 7 days |
+| `cues/`      | sound event names                                                                                                                                                                                                                 | 60 s   |
+| `terminals/` | Antigravity only: the conversation, `agy` process number, folder and transcript path of a terminal                                                                                                                                | 12 h   |
 
 The records follow PokeCode's state contract and carry `harness: "claude"` or `harness: "antigravity"`. Writers take a short lock file (`.<session>.lock`), the same one PokeCode's own hook takes, so events that run side by side do not overwrite each other. In Claude Code the plugin writes nothing in `terminals/`; it removes a record another program left for the terminal you are using.
 
 Ages are applied when a later event writes to the same folder. A session's `agents/` and `pending/` files are also removed when it ends, and a `.ended` mark keeps late events of that session from writing them again. A new launch or helper, a session start or a prompt clears the mark.
+
+### Progress record
+
+Every chat gets its record at its first session start, prompt, reply or tool event, not only once a plan is touched. A record holds:
+
+- `seen`: when the chat last reported. A session start, a prompt, a reply or a failed reply sets it at once. Tool and task events refresh it at most once a minute. A session start with source `clear` starts the record again.
+- `topics`: up to 5 plans or checklists, newest first, each with `by`. `write` means the chat changed the file; `read` means it only opened it. Written topics always come before read ones, and a read never replaces a written topic of the same name in another folder.
+
+How a topic is chosen:
+
+- `Edit`, `Write` and `MultiEdit` on a plan or checklist bind it as written, also when a helper makes the edit. Plan mode binds the plan it approves as written.
+- The chat's own `Read` of a plan or checklist binds it as read.
+- A helper's read or shell command brings in no topic.
+- A shell command that can only read binds nothing: every part of it is `cat`, `head`, `tail`, `less`, `more`, `grep`, `rg`, `ls`, `wc`, `stat`, `diff`, `git diff`, `git log`, `git show`, `git status` or `cd`, and it sends no output to a file (`/dev/null` does not count).
+- Any other shell command of the chat (successful or failed) counts as a write only when it names exactly one topic's plan or checklist and that file changed in the last 10 seconds. Commands that name two topics count for neither, and a pattern such as `plans/*.md` names none. So a command outside that list that only reads (`sed -n`, for example) still counts when another chat or program has just saved the file.
+- A path with an escaped space (`My\ Repo`) in a shell command is not followed. The quoted form (`"My Repo/..."`) is.
+
+This version belongs with a PokeCode app that finds a chat by its session. Update the app first: an older app can show a nested chat's record instead of the chat's own.
+
+A chat with no plan or checklist has no topic in its record. Claude Code gives newer models no task list unless `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` is set.
 
 ### What text from a chat reaches those files
 
@@ -140,11 +160,11 @@ Paths are not redacted. Your prompts are never stored.
 
 ### Approval in chat
 
-A typed reply approves the bound plan when it starts with `approved`, `aprobado`, `apruebo` or `go ahead` (an `ok` may come first), or is just `go`, and its first sentence has no question mark and no word such as `not`, `but`, `wait` or `pero`. Pasted text never approves.
+A typed reply approves the bound plan when it starts with `approved`, `aprobado`, `apruebo` or `go ahead` (an `ok` may come first), or is just `go`, and its first sentence has no question mark and no word such as `not`, `but`, `wait` or `pero`. The approval goes to the newest written plan; when the chat wrote no topic at all, to one it only read. Pasted text never approves.
 
 ## Limits
 
-- A state folder that is a link is not used; nothing is written. Links above the `pokecode` folder are followed, and a program already running as you could still swap a folder for a link between the check and the write.
+- A state folder that is a link is not used; nothing is written through it, and when it is `pokecode` or `progress`, Progress stays empty. Links above the `pokecode` folder are followed, and a program already running as you could still swap a folder for a link between the check and the write.
 - Events that write the same file take turns, and a busy lock can delay an event by about a second.
 - Each hook event starts one Node process. It never blocks or approves a tool call. Its own 3.5-second limit covers reading the payload only; for the work after that, the kit's 4-second limit applies.
 - Payloads over 16 MB are ignored.

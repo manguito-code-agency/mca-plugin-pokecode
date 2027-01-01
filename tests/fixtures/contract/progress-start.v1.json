@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "session": "session-1",
+  "terminal": "term-1",
+  "cwd": "/work/demo",
+  "updated": 1800000000000,
+  "seen": 1800000000000,
+  "topics": [],
+  "approved": null,
+  "tasks": [],
+  "next": null
+}

@@ -2,13 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { utimesSync } from "node:fs";
 import { join } from "node:path";
-import {
-  APP_MODELS,
-  MODEL_FILE,
-  listing,
-  plant,
-  scratch,
-} from "./helpers/scratch.mjs";
+import { APP_MODELS, MODEL_FILE, plant, scratch } from "./helpers/scratch.mjs";
 
 const PLAN = "/work/.agents/state/plans/alpha.md";
 const CHECKLIST = "/work/.agents/state/human-plan/alpha/CHECKLIST.md";
@@ -44,7 +38,7 @@ const ignored = [
   ["another page", "/work/.agents/state/human-plan/alpha/README.md"],
   ["a source file", "/work/src/app.ts"],
   ["a relative path", ".agents/state/plans/alpha.md"],
-  ["an overlong path", `/${"a".repeat(2000)}/.agents/state/plans/x.md`],
+  ["an overlong path", `/${"a".repeat(4100)}/.agents/state/plans/x.md`],
   ["traversal", "/work/.agents/state/plans/../../x.md"],
 ];
 
@@ -52,14 +46,14 @@ for (const [name, path] of ignored)
   test(`does not bind ${name}`, () => {
     const box = scratch();
     box.post("Write", { file_path: path });
-    assert.deepEqual(listing(box.state), []);
+    assert.deepEqual(box.pointer().topics, []);
   });
 
 test("the lead's read binds, a helper's read does not", () => {
   const box = scratch();
   box.begin();
   box.tool("Read", { file_path: PLAN });
-  assert.equal(box.hasPointer(), false);
+  assert.deepEqual(box.pointer().topics, []);
   box.event("PreToolUse", {
     tool_name: "Read",
     tool_input: { file_path: PLAN },
@@ -99,8 +93,7 @@ for (const [name, filePath, topic] of planModes)
   test(`plan mode: ${name}`, () => {
     const box = scratch();
     box.post("ExitPlanMode", {}, { tool_response: { filePath } });
-    assert.equal(box.hasPointer(), topic !== null);
-    if (topic === null) return;
+    if (topic === null) return assert.deepEqual(box.pointer().topics, []);
     assert.deepEqual(
       [box.pointer().topics[0].topic, box.pointer().approved.via],
       [topic, "plan-mode"],
