@@ -44,6 +44,24 @@ test("an absent app leaves not even a folder", () => {
   assert.deepEqual(listing(box.home), []);
 });
 
+const REAL_IDS = [
+  "0b9f3c1e-7a52-4d8e-9c31-5f0a2b6d4e17",
+  "00000000-0000-4000-8000-000000000001",
+];
+const UNSAFE_IDS = ["sess/1", "../sess-1", "sess.1", "s".repeat(101)];
+const SESSIONS = [
+  ...REAL_IDS.map((id) => [id, true]),
+  ...UNSAFE_IDS.map((id) => [id, false]),
+];
+
+for (const [session_id, kept] of SESSIONS)
+  test(`a session id of ${session_id.length} characters is ${kept ? "kept" : "ignored"}: ${session_id.slice(0, 12)}`, () => {
+    const box = scratch();
+    const before = listing(box.home);
+    box.event("SessionStart", { source: "startup", session_id });
+    assert.equal(listing(box.home).length > before.length, kept);
+  });
+
 const command = (value) => ({
   hooks: {
     PreToolUse: [{ hooks: [{ type: "command", command: value }] }],

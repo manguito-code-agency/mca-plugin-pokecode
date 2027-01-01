@@ -20,6 +20,25 @@ test("the rule stays within 600 bytes", () => {
   assert.ok(readFileSync(join(root, rule)).length <= 600);
 });
 
+test("only the short replies depend on the view", () => {
+  const [rule] = manifest.contributes.rules;
+  const [title, checklist, short, full, ...rest] = readFileSync(
+    join(root, rule),
+    "utf8",
+  )
+    .trim()
+    .split("\n\n");
+  assert.equal(title, "# PokeCode Progress view");
+  assert.match(checklist, /^Keep `\S+CHECKLIST\.md` current at every step/);
+  assert.match(checklist, /whether the view is shown or hidden,/);
+  assert.doesNotMatch(checklist, /context line|in short/);
+  assert.match(short, /^On a context line `PokeCode Progress view: shown`, /);
+  assert.match(short, /in short: .* No tables: the view shows them\.$/);
+  assert.doesNotMatch(short, /CHECKLIST|hidden/);
+  assert.equal(full, "On `hidden` or no such line, report in full.");
+  assert.deepEqual(rest, []);
+});
+
 const flat = (file) =>
   readFileSync(join(root, file), "utf8").replace(/\s+/g, " ");
 
@@ -57,7 +76,6 @@ const says = [
     true,
   ],
   ["README.md", /process numbers and program paths, no arguments/, true],
-  ["rules/progress-view.md", /view: shown`:.*CHECKLIST\.md.*On `hidden`/, true],
 ];
 
 for (const [file, pattern, present] of says)
