@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "pokecode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Feeds the PokeCode app. Hooks read prompts, replies and the process list, and keep short, partly redacted lines in ~/.local/state/pokecode. Needs PokeCode",
   "license": "MIT",
   "minKit": "0.3.1",
